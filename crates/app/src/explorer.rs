@@ -48,6 +48,7 @@ mod events;
 mod extract_undo;
 mod facts;
 mod favorite_ops;
+mod file_age;
 mod filters;
 mod flow;
 mod fold;

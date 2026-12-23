@@ -176,6 +176,16 @@ fn clicking_a_label_still_shows_or_hides_its_column(cx: &mut TestAppContext) {
     let cx = window(cx);
     open_browsing(cx);
     assert!(!settings(cx).show_extension);
+    assert!(!settings(cx).show_file_age);
+    let age = label(cx, Col::Age);
+    cx.simulate_click(age.center(), Modifiers::none());
+    redraw(cx);
+    assert!(settings(cx).show_file_age, "File age shown");
+    let age = label(cx, Col::Age);
+    cx.simulate_click(age.center(), Modifiers::none());
+    redraw(cx);
+    assert!(!settings(cx).show_file_age, "File age hidden again");
+
     let extension = label(cx, Col::Extension);
     cx.simulate_click(extension.center(), Modifiers::none());
     redraw(cx);

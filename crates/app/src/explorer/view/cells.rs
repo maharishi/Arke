@@ -18,6 +18,7 @@ use gpui::{
     anchored, deferred, div, img, prelude::*, px, svg,
 };
 
+use super::super::file_age::FileAge;
 use super::super::told_highlight;
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
@@ -813,6 +814,27 @@ pub(crate) fn date_cell(text: SharedString, width: Pixels) -> gpui::Div {
         .text_size(theme::fs_12())
         .text_color(theme::text_muted())
         .child(text)
+}
+
+pub(crate) fn age_cell(age: &FileAge, width: Pixels) -> gpui::Div {
+    age_badge(age)
+        .debug_selector(|| "cell-age".to_owned())
+        .w(width)
+}
+
+pub(crate) fn age_badge(age: &FileAge) -> gpui::Div {
+    div()
+        .debug_selector(|| "file-age".to_owned())
+        .flex_none()
+        .max_w_full()
+        .px(theme::s_4())
+        .py(theme::s_2())
+        .rounded(theme::r_4())
+        .bg(age.wash())
+        .text_size(theme::fs_12())
+        .text_color(theme::text_muted())
+        .truncate()
+        .child(age.label())
 }
 
 #[cfg(test)]

@@ -3654,21 +3654,21 @@ settings.columns:
   pl: Widoczne kolumny
   uk: Видимі стовпці
 settings.columns_desc:
-  en: "Name is always shown. Drag headers to reorder"
-  zh-TW: "名稱一定會顯示，拖曳欄位標題可調整順序"
-  zh-CN: "名称始终显示，拖动列标题可调整顺序"
-  de: Name wird immer angezeigt. Spaltenköpfe ziehen, um die Reihenfolge zu ändern
-  es: Nombre siempre se muestra. Arrastre los encabezados para reordenar
-  pt-BR: Nome é sempre exibido. Arraste os cabeçalhos para reordenar
-  ja: 名前は常に表示されます。見出しをドラッグして並べ替え
-  ru: "Имя показывается всегда. Перетащите заголовки, чтобы изменить порядок"
-  fr: "Le nom est toujours affiché. Faites glisser les en-têtes pour réorganiser"
-  ko: "이름은 항상 표시됩니다. 머리글을 끌어 순서를 바꿀 수 있습니다"
-  th: "ชื่อจะแสดงเสมอ ลากส่วนหัวเพื่อจัดลำดับใหม่"
-  vi: Cột Tên luôn được hiển thị. Kéo tiêu đề để sắp xếp lại
-  it: Nome è sempre mostrato. Trascina le intestazioni per riordinare
-  pl: Nazwa jest zawsze widoczna. Przeciągaj nagłówki, aby zmienić kolejność
-  uk: Ім’я показується завжди. Перетягніть заголовки, щоб змінити порядок
+  en: "Name is always shown. Drag headers to reorder. File Age also appears in Columns view."
+  zh-TW: "名稱一定會顯示，拖曳欄位標題可調整順序。檔案年齡也會顯示在分欄檢視中。"
+  zh-CN: "名称始终显示，拖动列标题可调整顺序。文件年龄也会显示在分栏视图中。"
+  de: Name wird immer angezeigt. Spaltenköpfe ziehen, um die Reihenfolge zu ändern. Das Dateialter wird auch in der Spaltenansicht angezeigt.
+  es: El nombre siempre se muestra. Arrastre los encabezados para reordenar. La antigüedad del archivo también aparece en la vista Columnas.
+  pt-BR: O nome é sempre exibido. Arraste os cabeçalhos para reordenar. A idade do arquivo também aparece na exibição Colunas.
+  ja: 名前は常に表示されます。見出しをドラッグして並べ替えます。ファイル経過時間はカラム表示にも表示されます。
+  ru: "Имя отображается всегда. Перетащите заголовки, чтобы изменить порядок. Возраст файла также отображается в режиме колонок."
+  fr: "Le nom est toujours affiché. Faites glisser les en-têtes pour réorganiser. L’âge du fichier apparaît aussi dans la vue en colonnes."
+  ko: "이름은 항상 표시됩니다. 머리글을 끌어 순서를 바꾸세요. 파일 경과 시간은 열 보기에도 표시됩니다."
+  th: "ชื่อจะแสดงเสมอ ลากส่วนหัวเพื่อจัดลำดับใหม่ อายุไฟล์จะแสดงในมุมมองคอลัมน์ด้วย"
+  vi: Tên luôn được hiển thị. Kéo tiêu đề để sắp xếp lại. Tuổi tệp cũng xuất hiện trong chế độ xem Cột.
+  it: Il nome è sempre mostrato. Trascina le intestazioni per riordinare. L'età del file appare anche nella vista a colonne.
+  pl: Nazwa jest zawsze widoczna. Przeciągaj nagłówki, aby zmienić kolejność. Wiek pliku pojawia się także w widoku kolumnowym.
+  uk: Ім’я показується завжди. Перетягніть заголовки, щоб змінити порядок. Вік файлу також відображається в режимі стовпців.
 settings.dates:
   en: "Date format"
   zh-TW: "日期格式"

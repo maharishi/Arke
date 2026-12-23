@@ -874,6 +874,118 @@ home.days_ago_other:
   it: "%{count} giorni fa"
   pl: "%{count} dni temu"
   uk: "%{count} дн. тому"
+file_age.unknown:
+  en: Unknown
+  zh-TW: 未知
+  zh-CN: 未知
+  de: Unbekannt
+  es: Desconocido
+  pt-BR: Desconhecido
+  ja: 不明
+  ru: "Неизвестно"
+  fr: "Inconnu"
+  ko: "알 수 없음"
+  th: "ไม่ทราบ"
+  vi: Không rõ
+  it: Sconosciuto
+  pl: Nieznany
+  uk: Невідомо
+file_age.weeks_ago_one:
+  en: "%{count} week ago"
+  zh-TW: "%{count} 週前"
+  zh-CN: "%{count} 周前"
+  de: Vor %{count} Woche
+  es: Hace %{count} semana
+  pt-BR: Há %{count} semana
+  ja: "%{count} 週間前"
+  ru: "%{count} неделю назад"
+  fr: "Il y a %{count} semaine"
+  ko: "%{count}주 전"
+  th: "%{count} สัปดาห์ที่แล้ว"
+  vi: "%{count} tuần trước"
+  it: "%{count} settimana fa"
+  pl: "%{count} tydzień temu"
+  uk: "%{count} тиждень тому"
+file_age.weeks_ago_other:
+  en: "%{count} weeks ago"
+  zh-TW: "%{count} 週前"
+  zh-CN: "%{count} 周前"
+  de: Vor %{count} Wochen
+  es: Hace %{count} semanas
+  pt-BR: Há %{count} semanas
+  ja: "%{count} 週間前"
+  ru: "%{count} нед. назад"
+  fr: "Il y a %{count} semaines"
+  ko: "%{count}주 전"
+  th: "%{count} สัปดาห์ที่แล้ว"
+  vi: "%{count} tuần trước"
+  it: "%{count} settimane fa"
+  pl: "%{count} tyg. temu"
+  uk: "%{count} тиж. тому"
+file_age.months_ago_one:
+  en: "%{count} month ago"
+  zh-TW: "%{count} 個月前"
+  zh-CN: "%{count} 个月前"
+  de: Vor %{count} Monat
+  es: Hace %{count} mes
+  pt-BR: Há %{count} mês
+  ja: "%{count} か月前"
+  ru: "%{count} месяц назад"
+  fr: "Il y a %{count} mois"
+  ko: "%{count}개월 전"
+  th: "%{count} เดือนที่แล้ว"
+  vi: "%{count} tháng trước"
+  it: "%{count} mese fa"
+  pl: "%{count} miesiąc temu"
+  uk: "%{count} міс. тому"
+file_age.months_ago_other:
+  en: "%{count} months ago"
+  zh-TW: "%{count} 個月前"
+  zh-CN: "%{count} 个月前"
+  de: Vor %{count} Monaten
+  es: Hace %{count} meses
+  pt-BR: Há %{count} meses
+  ja: "%{count} か月前"
+  ru: "%{count} мес. назад"
+  fr: "Il y a %{count} mois"
+  ko: "%{count}개월 전"
+  th: "%{count} เดือนที่แล้ว"
+  vi: "%{count} tháng trước"
+  it: "%{count} mesi fa"
+  pl: "%{count} mies. temu"
+  uk: "%{count} міс. тому"
+file_age.years_ago_one:
+  en: "%{count} year ago"
+  zh-TW: "%{count} 年前"
+  zh-CN: "%{count} 年前"
+  de: Vor %{count} Jahr
+  es: Hace %{count} año
+  pt-BR: Há %{count} ano
+  ja: "%{count} 年前"
+  ru: "%{count} год назад"
+  fr: "Il y a %{count} an"
+  ko: "%{count}년 전"
+  th: "%{count} ปีที่แล้ว"
+  vi: "%{count} năm trước"
+  it: "%{count} anno fa"
+  pl: "%{count} rok temu"
+  uk: "%{count} рік тому"
+file_age.years_ago_other:
+  en: "%{count} years ago"
+  zh-TW: "%{count} 年前"
+  zh-CN: "%{count} 年前"
+  de: Vor %{count} Jahren
+  es: Hace %{count} años
+  pt-BR: Há %{count} anos
+  ja: "%{count} 年前"
+  ru: "%{count} г. назад"
+  fr: "Il y a %{count} ans"
+  ko: "%{count}년 전"
+  th: "%{count} ปีที่แล้ว"
+  vi: "%{count} năm trước"
+  it: "%{count} anni fa"
+  pl: "%{count} lat temu"
+  uk: "%{count} р. тому"
 home.loading:
   en: Loading…
   zh-TW: "載入中…"

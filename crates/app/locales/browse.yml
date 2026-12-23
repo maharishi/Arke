@@ -2722,6 +2722,22 @@ col.modified:
   it: Data modifica
   pl: Data modyfikacji
   uk: Дата змінення
+col.age:
+  en: File age
+  zh-TW: 檔案年齡
+  zh-CN: 文件年龄
+  de: Dateialter
+  es: Antigüedad del archivo
+  pt-BR: Idade do arquivo
+  ja: ファイル経過時間
+  ru: "Возраст файла"
+  fr: "Âge du fichier"
+  ko: "파일 경과 시간"
+  th: "อายุไฟล์"
+  vi: Tuổi tệp
+  it: Età del file
+  pl: Wiek pliku
+  uk: Вік файлу
 col.type:
   en: Type
   zh-TW: 類型

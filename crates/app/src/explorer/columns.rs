@@ -45,6 +45,8 @@ use rust_i18n::t;
 
 use super::drop_policy::Role;
 use super::enter::{into_zip, is_zip};
+use super::file_age::FileAge;
+use super::view::cells::age_badge;
 use super::view::decor::Marks;
 use super::{
     AppEvent, DragPreview, DraggedFiles, DropPlace, Explorer, Look, TakesDrops as _, ViewMode,
@@ -750,6 +752,12 @@ impl Explorer {
                         self.measured.ui_scale,
                     ))
                     .child(div().flex_1().min_w_0().truncate().child(decor.name_text()))
+                    .when(crate::prefs::Col::Age.shown(), |d| {
+                        d.child(
+                            age_badge(&FileAge::now(entry.modified))
+                                .debug_selector(|| "file-age-parent".to_owned()),
+                        )
+                    })
                     .when(is_dir, |d| d.child(chevron()))
                     .when_some(shortcut, |d, place| {
                         d.drop_target(place.look(Look::Told(Rc::clone(&told))))

@@ -435,6 +435,40 @@ fn both_columns_draw_every_mark(cx: &mut TestAppContext) {
     draws_the_table(cx, room);
 }
 
+#[gpui::test]
+#[cfg_attr(not(windows), ignore = "written with Windows paths")]
+fn file_age_is_shown_in_details_and_both_column_view_lists(cx: &mut TestAppContext) {
+    let (view, cx) = open(cx);
+    change_settings(cx, |s| s.show_file_age = true);
+    cx.update(|window, _| window.refresh());
+    cx.run_until_parked();
+    assert!(cx.debug_bounds("cell-age").is_some(), "Details age cell");
+
+    show(&view, cx, ViewMode::Columns);
+    cx.update(|window, _| window.refresh());
+    cx.run_until_parked();
+    assert!(
+        cx.debug_bounds("file-age-current").is_some(),
+        "current column age"
+    );
+
+    let inside = r"C:\deco\covers zq";
+    view.update(cx, |v, cx| {
+        v.navigate(PathBuf::from(inside), NavKind::New, cx)
+    });
+    wait_until(cx, &view, "inside", loaded(inside));
+    let count = table().len();
+    wait_until(cx, &view, "the parent column", |v| {
+        v.parent_column_names().len() == count
+    });
+    cx.update(|window, _| window.refresh());
+    cx.run_until_parked();
+    assert!(
+        cx.debug_bounds("file-age-parent").is_some(),
+        "parent column age"
+    );
+}
+
 /// The marks drawn in a fresh frame.
 fn frame(cx: &mut VisualTestContext) -> drawn::Drawn {
     drawn::take();

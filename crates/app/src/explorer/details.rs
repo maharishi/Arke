@@ -27,7 +27,8 @@ use gpui::{
     SharedString, Window, div, prelude::*, px, svg,
 };
 
-use super::view::cells::{date_cell, size_cell};
+use super::file_age::FileAge;
+use super::view::cells::{age_cell, date_cell, size_cell};
 use super::{AppEvent, Explorer, ViewMode, layout, spawn_thread};
 use crate::a11y::A11yExt as _;
 use crate::assets::Icon;
@@ -713,6 +714,10 @@ impl Explorer {
                     theme::fs_12(),
                 )
             }
+            Col::Age => {
+                let age = FileAge::now(entry.modified);
+                text_w(&age.label(), theme::fs_12()) + theme::s_8()
+            }
             Col::Size => {
                 let text = super::view::cells::size_text(entry, self.folder_size(&entry.name)).0;
                 text_w(&text, theme::fs_14())
@@ -805,6 +810,7 @@ impl Explorer {
                         let text = self.date_text(time, crate::prefs::full_dates());
                         date_cell(text, width).into_any_element()
                     }
+                    Col::Age => age_cell(&FileAge::now(entry.modified), width).into_any_element(),
                     Col::Size => {
                         size_cell(entry, self.folder_size(&entry.name), width).into_any_element()
                     }

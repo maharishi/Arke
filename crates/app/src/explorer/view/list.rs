@@ -22,6 +22,7 @@ use gpui::{
 
 use super::super::details::shown_extension;
 use super::super::drop_policy::Role;
+use super::super::file_age::FileAge;
 use super::super::layout;
 use super::super::search_select::rel_entry;
 use super::super::similar::hit_at_row;
@@ -30,7 +31,7 @@ use super::super::{
 };
 use super::accept_drops_into;
 use super::cells::{
-    KnownHere, NamePress, RenamePlace, copy_flash, date_cell, hit_location, kind_icon,
+    KnownHere, NamePress, RenamePlace, age_badge, copy_flash, date_cell, hit_location, kind_icon,
     lists_shares, location_box, name_cell, names_in, rename_box_h, row_wash, size_cell,
     video_badge,
 };
@@ -260,6 +261,7 @@ impl Explorer {
             Col::Name => String::new(),
             Col::Location => hit.map_or_default(|(_, location)| location.to_owned()),
             Col::Modified => date(entry.modified),
+            Col::Age => FileAge::now(entry.modified).label().to_string(),
             Col::Created => date(entry.created),
             Col::Type => arke_core::format::type_label(entry),
             Col::Extension => shown_extension(entry).to_string(),
@@ -610,6 +612,12 @@ impl Explorer {
                             ))
                             .child(self.name_column(ix, entry, rename_input, &decor, cx)),
                     )
+                    .when(columns && Col::Age.shown(), |d| {
+                        d.child(
+                            age_badge(&FileAge::now(entry.modified))
+                                .debug_selector(|| "file-age-current".to_owned()),
+                        )
+                    })
                     .when(columns, |d| d.children(Self::column_row_tail(entry)))
                     .when(cells, |d| d.children(self.detail_cells(entry)))
                     .children(ime_anchor)

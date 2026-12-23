@@ -770,6 +770,7 @@ pub(crate) struct RemotePlace {
 pub(crate) struct ColumnWidths {
     pub(crate) name: Option<u16>,
     pub(crate) modified: Option<u16>,
+    pub(crate) age: Option<u16>,
     pub(crate) created: Option<u16>,
     #[serde(rename = "type")]
     pub(crate) kind: Option<u16>,
@@ -797,6 +798,7 @@ impl ColumnWidths {
         match col {
             Col::Name => self.name,
             Col::Modified => self.modified,
+            Col::Age => self.age,
             Col::Created => self.created,
             Col::Type => self.kind,
             Col::Size => self.size,
@@ -816,6 +818,7 @@ impl ColumnWidths {
         let slot = match col {
             Col::Name => &mut self.name,
             Col::Modified => &mut self.modified,
+            Col::Age => &mut self.age,
             Col::Created => &mut self.created,
             Col::Type => &mut self.kind,
             Col::Size => &mut self.size,
@@ -1222,6 +1225,8 @@ pub(crate) struct Settings {
     pub(crate) full_dates: bool,
     /// Visible columns in details view.
     pub(crate) show_modified: bool,
+    /// File Age column in Details, with age cues in Columns view; hidden by default.
+    pub(crate) show_file_age: bool,
     /// Created column in details view, hidden by default.
     pub(crate) show_created: bool,
     /// Resized column widths, shared app-wide.
@@ -1465,6 +1470,7 @@ impl Default for Settings {
             point_to_select: true,
             full_dates: false,
             show_modified: true,
+            show_file_age: false,
             show_created: false,
             column_widths: ColumnWidths::default(),
             preview_width: None,
@@ -2866,6 +2872,19 @@ pub(crate) fn parse_export(bytes: &[u8]) -> Result<Settings, BackupError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn file_age_column_setting_defaults_off_and_round_trips() {
+        let old_settings: Settings = serde_json::from_str("{}").unwrap();
+        assert!(!old_settings.show_file_age);
+
+        let mut settings = Settings::default();
+        settings.show_file_age = true;
+        let saved = serde_json::to_value(&settings).unwrap();
+        assert_eq!(saved["show_file_age"], true);
+        let loaded: Settings = serde_json::from_value(saved).unwrap();
+        assert!(loaded.show_file_age);
+    }
 
     /// 0.10's enum: three variants, same rename rule. It must read what this version saves.
     #[derive(Deserialize)]

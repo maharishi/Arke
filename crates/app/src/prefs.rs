@@ -18,6 +18,7 @@ use crate::theme;
 
 static FULL_DATES: AtomicBool = AtomicBool::new(false);
 static SHOW_MODIFIED: AtomicBool = AtomicBool::new(true);
+static SHOW_FILE_AGE: AtomicBool = AtomicBool::new(false);
 static SHOW_CREATED: AtomicBool = AtomicBool::new(false);
 static SHOW_TYPE: AtomicBool = AtomicBool::new(true);
 static SHOW_SIZE: AtomicBool = AtomicBool::new(true);
@@ -69,6 +70,7 @@ pub(crate) enum Col {
     /// too; until the user sizes it, it follows the pane (see `explorer_layout::columns`).
     Name,
     Modified,
+    Age,
     Created,
     Type,
     Size,
@@ -96,9 +98,10 @@ impl Col {
     /// The columns only a zip has, after the others.
     pub(crate) const OF_ZIP: [Self; 2] = [Self::Packed, Self::Ratio];
 
-    pub(crate) const ALL: [Self; 13] = [
+    pub(crate) const ALL: [Self; 14] = [
         Self::Name,
         Self::Modified,
+        Self::Age,
         Self::Created,
         Self::Type,
         Self::Size,
@@ -112,10 +115,10 @@ impl Col {
         Self::Ratio,
     ];
 
-    /// The columns after Name in their default order. Size comes last, where it has always been;
-    /// the newer ones sit between Type and Size.
-    pub(crate) const MOVABLE: [Self; 9] = [
+    /// The columns after Name in their default order. Size comes last, where it has always been.
+    pub(crate) const MOVABLE: [Self; 10] = [
         Self::Modified,
+        Self::Age,
         Self::Created,
         Self::Type,
         Self::Extension,
@@ -135,6 +138,7 @@ impl Col {
         match self {
             Self::Name => "name",
             Self::Modified => "modified",
+            Self::Age => "age",
             Self::Created => "created",
             Self::Type => "type",
             Self::Size => "size",
@@ -159,6 +163,7 @@ impl Col {
         match self {
             Self::Name => t!("col.name"),
             Self::Modified => t!("col.modified"),
+            Self::Age => t!("col.age"),
             Self::Created => t!("col.created"),
             Self::Type => t!("col.type"),
             Self::Size => t!("col.size"),
@@ -182,6 +187,7 @@ impl Col {
         Some(match self {
             Self::Name => S::Name,
             Self::Modified => S::Modified,
+            Self::Age => S::Modified,
             Self::Created => S::Created,
             Self::Type => S::Type,
             Self::Size => S::Size,
@@ -198,6 +204,7 @@ impl Col {
         match self {
             Self::Name => true,
             Self::Modified => show_modified(),
+            Self::Age => SHOW_FILE_AGE.load(Ordering::Relaxed),
             Self::Created => show_created(),
             Self::Type => show_type(),
             Self::Size => show_size(),
@@ -215,6 +222,7 @@ impl Col {
         match self {
             Self::Name => true,
             Self::Modified => settings.show_modified,
+            Self::Age => settings.show_file_age,
             Self::Created => settings.show_created,
             Self::Type => settings.show_type,
             Self::Size => settings.show_size,
@@ -232,6 +240,7 @@ impl Col {
         Some(match self {
             Self::Name | Self::Location | Self::Packed | Self::Ratio => return None,
             Self::Modified => &mut settings.show_modified,
+            Self::Age => &mut settings.show_file_age,
             Self::Created => &mut settings.show_created,
             Self::Type => &mut settings.show_type,
             Self::Size => &mut settings.show_size,
@@ -250,6 +259,7 @@ impl Col {
             // Scaled like every other column: at 150 % a fixed width was too narrow (#1304).
             Self::Modified | Self::Created if full_dates() => theme::scaled_px(180.),
             Self::Modified | Self::Created => theme::col_modified(),
+            Self::Age => theme::scaled_px(112.),
             Self::Type => theme::col_type(),
             Self::Size => theme::col_size(),
             Self::Extension => theme::col_extension(),
@@ -679,6 +689,7 @@ pub(crate) fn apply(settings: &Settings, cx: &mut App) {
     for (slot, value) in [
         (&FULL_DATES, settings.full_dates),
         (&SHOW_MODIFIED, settings.show_modified),
+        (&SHOW_FILE_AGE, settings.show_file_age),
         (&SHOW_CREATED, settings.show_created),
         (&SHOW_TYPE, settings.show_type),
         (&SHOW_SIZE, settings.show_size),
@@ -824,6 +835,7 @@ mod tests {
                 Col::Dimensions,
                 Col::Length,
                 Col::Modified,
+                Col::Age,
                 Col::Created,
             ]
         );
@@ -836,9 +848,12 @@ mod tests {
     fn reordering_moves_one_column() {
         let start = Col::MOVABLE;
         let right = reordered(start, Col::Modified, Col::Type);
-        assert_eq!(&right[..3], &[Col::Created, Col::Type, Col::Modified]);
+        assert_eq!(
+            &right[..4],
+            &[Col::Age, Col::Created, Col::Type, Col::Modified]
+        );
         let left = reordered(start, Col::Size, Col::Created);
-        assert_eq!(&left[..3], &[Col::Modified, Col::Size, Col::Created]);
+        assert_eq!(&left[..3], &[Col::Modified, Col::Age, Col::Size]);
         let first = reordered(start, Col::LinkTarget, Col::Name);
         assert_eq!(first[0], Col::LinkTarget);
         assert_eq!(reordered(start, Col::Type, Col::Type), start);
@@ -850,9 +865,12 @@ mod tests {
     fn a_column_is_placed() {
         let start = Col::MOVABLE;
         let first = placed(start, Col::Size, 0);
-        assert_eq!(&first[..3], &[Col::Size, Col::Modified, Col::Created]);
+        assert_eq!(
+            &first[..4],
+            &[Col::Size, Col::Modified, Col::Age, Col::Created]
+        );
         let second = placed(start, Col::Modified, 1);
-        assert_eq!(&second[..3], &[Col::Created, Col::Modified, Col::Type]);
+        assert_eq!(&second[..3], &[Col::Age, Col::Modified, Col::Created]);
         let last = placed(start, Col::Modified, start.len() + 4);
         assert_eq!(last[start.len() - 1], Col::Modified);
         assert_eq!(placed(start, Col::Type, 2), start, "where it is");
